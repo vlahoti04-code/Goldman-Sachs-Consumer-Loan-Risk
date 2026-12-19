@@ -1,0 +1,71 @@
+RISK SUMMARY
+Input file: loans_clean.csv
+Rule: open loan that is Late (31-120 days), or grade E-G with PTI above 15%.
+
+Open loans: 176,075
+On the watchlist: 4,676 loans (2.7% of open loans)
+Funded amount at risk: $86.2M
+
+By status:
+  Late (31-120 days): 3,174 loans, $52.8M
+  Current: 1,443 loans, $32.0M
+  In Grace Period: 43 loans, $1.0M
+  Late (16-30 days): 16 loans, $0.3M
+
+By grade:
+  E: 1,384 loans, $28.9M
+  C: 1,033 loans, $16.8M
+  D: 799 loans, $13.8M
+  F: 464 loans, $10.4M
+  B: 651 loans, $9.8M
+  G: 170 loans, $3.8M
+  A: 175 loans, $2.7M
+
+By state (top 10 by amount at risk):
+  CA: 622 loans, $11.5M
+  NY: 429 loans, $7.6M
+  TX: 392 loans, $7.4M
+  FL: 381 loans, $6.7M
+  NJ: 159 loans, $3.2M
+  IL: 165 loans, $3.1M
+  GA: 140 loans, $2.8M
+  OH: 129 loans, $2.6M
+  NC: 153 loans, $2.6M
+  PA: 147 loans, $2.5M
+
+============================================================
+READY-TO-PASTE AI PROMPT
+============================================================
+You are a risk analyst writing a short weekly alert for loan officers at a US consumer lender.
+
+Definitions: a bad loan is Charged Off or Default. A loan is on the watchlist if it is open and either Late (31-120 days), or grade E to G with a payment-to-income ratio above 15%.
+
+This week's totals (aggregated, no borrower data):
+- Open loans: 176,075
+- Watchlist loans: 4,676, with $86.2M funded
+By status:
+  Late (31-120 days): 3,174 loans, $52.8M
+  Current: 1,443 loans, $32.0M
+  In Grace Period: 43 loans, $1.0M
+  Late (16-30 days): 16 loans, $0.3M
+By grade:
+  E: 1,384 loans, $28.9M
+  C: 1,033 loans, $16.8M
+  D: 799 loans, $13.8M
+  F: 464 loans, $10.4M
+  B: 651 loans, $9.8M
+  G: 170 loans, $3.8M
+  A: 175 loans, $2.7M
+Top 10 states by amount at risk:
+  CA: 622 loans, $11.5M
+  NY: 429 loans, $7.6M
+  TX: 392 loans, $7.4M
+  FL: 381 loans, $6.7M
+  NJ: 159 loans, $3.2M
+  IL: 165 loans, $3.1M
+  GA: 140 loans, $2.8M
+  OH: 129 loans, $2.6M
+  NC: 153 loans, $2.6M
+  PA: 147 loans, $2.5M
+
+Write an alert of about 120 words with: (1) the headline number, (2) the two states or grades that need attention first, and (3) three actions for this week. Use only the numbers above and do not invent any.
