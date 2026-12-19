@@ -82,3 +82,12 @@ Goldman-Sachs-Consumer-Loan-Risk/
     ├── credit_risk_eda.ipynb
     ├── flagged_loans.csv
     └── project_checklist.docx
+```
+> **Dataset Note:** Large raw/cleaned CSV extracts (`loan.csv`, `customer.csv`, `state_region.csv`, `loans_clean.csv`) are archived as `loans_clean.7z`.
+
+---
+
+## 👩‍💻 Author
+**Vaishnavi Nitin Lahoti**  
+*Data Analytics Enthusiast | BCA Graduate*  
+- GitHub: [@vlahoti04-code](https://github.com/vlahoti04-code)
