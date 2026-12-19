@@ -22,9 +22,9 @@ This project combines **MySQL**, **Power BI**, **Python**, and **Generative AI**
 ---
 
 ## 🛠️ Tech Stack & Tools Used
-- **Database & Querying:** MySQL (`loan`, `customer`, `state_region`, `Date` tables; data cleaning & analytical SQL queries)
+- **Database & Querying:** MySQL (`loan`, `customer`, `state_region` tables; data cleaning & analytical SQL queries)
 - **Visualization & BI:** Power BI Desktop (6-page interactive dashboard, DAX measures, synced slicers, drill-down/drill-through, tooltips, and 12-month forecast)
-- **Automation:** Python (`pandas`, `numpy`, `matplotlib` – `risk_alert.py`)
+- **Automation & EDA:** Python (`pandas`, `numpy`, `matplotlib`, `seaborn` – `credit_risk_eda.ipynb`, `delinquency_notifier.py`)
 - **Generative AI:** Prompt Engineering (Zero-shot, Role + Context, Few-shot structured output, Text-to-SQL, Executive Summary & Alert generation)
 
 ---
@@ -43,8 +43,8 @@ This project combines **MySQL**, **Power BI**, **Python**, and **Generative AI**
 ## 📑 Project Deliverables & Dashboard Pages
 
 ### Part 1: SQL Analysis (`MySQL`)
-- Data cleaning, type standardization, and date parsing (`STR_TO_DATE`).
-- Analytical queries covering portfolio health, bad-loan rate by grade/term/purpose, high-risk states (500+ loans), and revenue vs. loss analysis.
+- `01_data_prep.sql`: Data cleaning, `type` standardization, `STR_TO_DATE` parsing, and type casting.
+- `02_risk_insights.sql`: Analytical queries (`Q-1` to `Q-10b`) covering portfolio health, bad-loan rate by grade/term/purpose, high-risk states (500+ loans), and delinquency rankings.
 
 ### Part 2: Interactive Power BI Dashboard (6 Pages)
 1. **Portfolio Overview** – High-level KPIs, funded trend by quarter, loan status mix, and 36 vs. 60-month comparison.
@@ -54,31 +54,31 @@ This project combines **MySQL**, **Power BI**, **Python**, and **Generative AI**
 5. **Repayment & Delinquency** – `$93.4M` at risk across `5,614` delinquent loans (`3,174` late 31–120 days).
 6. **Financial Performance & Forecasting** – Scheduled interest vs. principal lost, NPL ratio (`8.0%`), and 12-month forecast.
 
-### Part 3 & 4: Python Automation & Generative AI
-- **`risk_alert.py`:** Flags open loans that are Late (31–120 days) or Grade E–G with PTI > 15%, outputting `high_risk_watchlist.csv`, `risk_summary.txt` (with a ready-to-paste AI prompt), and a state bar chart.
-- **Prompt Log & Reflection:** Documents v1–v3 prompt progression (Zero-shot → Role + Context → Few-shot structured output), Text-to-SQL verification, executive summary fact-checking, and data-privacy guardrails.
+### Part 3 & 4: EDA, Python Automation & Generative AI
+- **`credit_risk_eda.ipynb`:** Merged dataset audit, outlier capping, feature engineering (`PTI`, `is_bad`, `high_risk`), and univariate/bivariate charts.
+- **`delinquency_notifier.py`:** Flags open loans that are Late (31–120 days) or Grade E–G with PTI > 15%, outputting `flagged_loans.csv`, `executive_risk_brief.txt` (with a ready-to-paste AI prompt), and `state_default_heatmap.png`.
+- **`PART-4_A2_AI_SQL_Queries.sql` & GenAI Notes:** Documents prompt progression, Text-to-SQL verification, executive summary fact-checking, and data-privacy guardrails.
 
 ---
 
 ## 📂 Repository Structure
 ```text
-Goldman-Sachs-Consumer-Loan-Risk-Analysis/
-├── README.md
-├── Part_1_SQL/
-│   └── gs_loans_analysis.sql
-├── Part_2_PowerBI_Dashboard/
-│   ├── Goldman_Sachs_Dashboard.pbix
-│   └── Vaishnavi_Lahoti_PART-2_PowerBI_Dashboard.pptx
-├── Part_4_GenAI_and_Automation/
-│   ├── risk_alert.py
-│   └── Part_4_Generative_AI_Prompt_Log_and_Reflection.pdf
-└── Screenshots/
-    └── (Dashboard page screenshots)
-```
-
----
-
-## 👩‍💻 Author
-**Vaishnavi Nitin Lahoti**  
-*Data Analytics Enthusiast | BCA Graduate*  
-- GitHub: [@vlahoti04-code](https://github.com/vlahoti04-code)
+Goldman-Sachs-Consumer-Loan-Risk/
+├── Readme.md
+├── loans_clean.7z
+├── PART1_SQL/
+│   ├── 01_data_prep.sql
+│   ├── 02_risk_insights.sql
+│   └── Vaishnavi_Lahoti_PART-1_Sql.pptx
+├── PART_2_Power BI/
+│   ├── PART-4_A2_AI_SQL_Queries.sql
+│   ├── Vaishnavi_Lahoti_PART-2_PowerBI_...
+│   ├── Vaishnavi_Lahoti_Part 4 Generative...
+│   ├── delinquency_notifier.py
+│   ├── executive_risk_brief.txt
+│   └── state_default_heatmap.png
+└── Output_files_PART3_PART4/
+    ├── Consumer Loan Risk Findings Report...
+    ├── credit_risk_eda.ipynb
+    ├── flagged_loans.csv
+    └── project_checklist.docx
